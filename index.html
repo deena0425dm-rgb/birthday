@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Kumara 🎂</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #160f27, #392747, #20152e);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+button {
+    background: linear-gradient(135deg, #ffe0a1, #ffbd59);
+    color: #35213e;
+    border: none;
+    border-radius: 40px;
+    padding: 15px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px auto;
+    box-shadow: 0 5px 20px #0005;
+}
+
+h1 {
+    color: #ffdb9b;
+    font-size: 27px;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #ffe4b2;
+    margin: 15px 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* POPUP */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: #160f27;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.popup-content {
+    background: #fff0d7;
+    color: #49324e;
+    padding: 35px 22px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 370px;
+    animation: appear 0.8s ease;
+}
+
+.popup-content h1 {
+    color: #a65d80;
+}
+
+.gift {
+    font-size: 75px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* MAIN CONTENT */
+
+#mainContent {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: 25px 18px;
+    animation: fade 1s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LETTER */
+
+.letter {
+    background: #fff4e3;
+    color: #49374a;
+    padding: 30px 22px;
+    border-radius: 20px;
+    margin: 25px 0;
+    line-height: 2;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.letter h1 {
+    color: #a65d80;
+}
+
+.letter p {
+    text-align: left;
+    font-size: 15px;
+}
+
+/* MAIN PHOTO */
+
+.main-photo {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ffdb9b;
+    margin: 20px auto;
+    box-shadow: 0 0 30px #ffca7270;
+}
+
+/* MUSIC */
+
+.music-box {
+    background: #ffffff15;
+    border: 1px solid #ffffff40;
+    padding: 22px 15px;
+    border-radius: 20px;
+    margin: 25px 0;
+}
+
+.music-icon {
+    font-size: 55px;
+    animation: bounce 2s infinite;
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #ffcf82;
+    cursor: pointer;
+}
+
+.gallery img:last-child {
+    grid-column: 1 / -1;
+    width: 70%;
+    height: 190px;
+    justify-self: center;
+}
+
+/* EMOJIS */
+
+.emojis {
+    font-size: 32px;
+    letter-spacing: 6px;
+    margin: 25px 0;
+    animation: bounce 2s infinite;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    z-index: 200;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* PHOTO VIEWER */
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    padding: 20px;
+}
+
+.viewer img {
+    width: 100%;
+    max-width: 450px;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+footer {
+    padding: 30px;
+    color: #ffdb9b;
+}
+
+@media(max-width: 500px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .main-photo {
+        width: 185px;
+        height: 185px;
+    }
+
+    .gallery img {
+        height: 145px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- SURPRISE POPUP -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-content">
+
+        <div class="gift">🎁</div>
+
+        <h1>HEY KUMARA!!</h1>
+
+        <p>
+            Someone has prepared something special
+            just for you.
+
+            <br><br>
+
+            Are you ready for your surprise? 🥳
+        </p>
+
+        <button onclick="openSurprise()">
+            OPEN YOUR SURPRISE 🎉
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- EVERYTHING ON ONE PAGE -->
+
+<main id="mainContent" class="hidden">
+
+    <div class="emojis">
+        🎂 🎈 🎊 🎉
+    </div>
+
+    <h1>HAPPY BIRTHDAY KUMARA!!</h1>
+
+    <p>
+        Today is all about YOU! 🥳
+    </p>
+
+
+    <!-- MAIN PHOTO -->
+
+    <img src="his-photo.jpg"
+         class="main-photo"
+         alt="Kumara">
+
+
+    <h2>THE BIRTHDAY STAR 👑</h2>
+
+
+    <!-- BIRTHDAY LETTER -->
+
+    <div class="letter">
+
+        <h1>A LETTER FOR YOU 💌</h1>
+
+        <p>
+
+            Dear Kumara,
+
+            <br><br>
+
+            Many More Happy return of the day macha!!🥳
+
+            <br><br>
+
+            Today is your day, i hope this small
+            gesture of mine make you happy,
+            We always will be with you forever and always macha!
+
+            <br><br>
+
+            i know its been so long since we met,
+            but you always will be my bestfriend.
+            Lets meet one day and make memories together mamz,
+            I am waiting !!!
+
+            <br><br>
+
+            If anything give me a call, dont forget me macha,
+            one call enough. I understand our life get busy!
+            but i always will be there for you whenever you need a hand
+            Macha forever!!
+
+            <br><br>
+
+            Keep being yourself, keep smiling
+            and never stop chasing your dreams!
+
+            <br><br>
+
+            Once again, HAPPY BIRTHDAY!! 🎂🎊
+
+            <br><br>
+
+            From,<br>
+            Your BestFriend ❤️
+
+            <div class="music-box">
+
+        <div class="music-icon">🎶</div>
+
+        <h2>Your Birthday Song</h2>
+
+        <p>
+            A song that always reminds me of you ❤️
+        </p>
+
+        <audio id="birthdaySong" controls loop>
+
+            <source src="birthday-song.mp3"
+                    type="audio/mpeg">
+
+        </audio>
+
+   
+
+        </p>
+
+    
+
+
+    
+
+
+    <!-- FINAL BIRTHDAY MESSAGE -->
+
+    <div class="emojis">
+        🎂 🥳 🎊 🎈 🎁 🍰
+    </div>
+
+    <h1>ONCE AGAIN, HAPPY BIRTHDAY MACHAAA!</h1>
+
+    <p>
+        May god and thalapathy bless you machaaa
+
+        <br><br>
+
+        Enjoy your special day, Kumara!! yeatheyyy ❤️
+    </p>
+
+    <button onclick="replay()">
+        WATCH AGAIN 🔄
+    </button>
+
+    <footer>
+        Made with ❤️ Just For You
+        <br><br>
+        🎂 🎉 🎈 🎁 🥳
+    </footer>
+    </div>
+
+</main>
+
+
+
+
+
+<script>
+
+
+// OPEN EVERYTHING TOGETHER
+
+function openSurprise() {
+
+    document.getElementById("popup")
+        .classList.add("hidden");
+
+    document.getElementById("mainContent")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    makeConfetti();
+
+}
+
+
+// BIRTHDAY CONFETTI
+
+function makeConfetti() {
+
+    const emojis = [
+        "🎉", "🎊", "🎂",
+        "🎈", "⭐", "✨", "🥳"
+    ];
+
+    for (let i = 0; i < 45; i++) {
+
+        const item = document.createElement("div");
+
+        item.className = "confetti";
+
+        item.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        item.style.left =
+            Math.random() * 100 + "vw";
+
+        item.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        item.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 5000);
+
+    }
+
+}
+
+
+// OPEN FULL PHOTO
+
+function viewPhoto(src) {
+
+    document.getElementById("viewerImage").src = src;
+
+    document.getElementById("viewer")
+        .classList.remove("hidden");
+
+}
+
+
+// CLOSE PHOTO
+
+function closePhoto() {
+
+    document.getElementById("viewer")
+        .classList.add("hidden");
+
+}
+
+
+// REPLAY
+
+function replay() {
+
+    const song =
+        document.getElementById("birthdaySong");
+
+    song.pause();
+
+    song.currentTime = 0;
+
+    document.getElementById("mainContent")
+        .classList.add("hidden");
+
+    document.getElementById("popup")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+}
+
+
+</script>
+
+</body>
+</html>
